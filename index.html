@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>50 Stakeholder Conversations: What I Learned | Sania Srivastava</title>
+
+<meta property="og:title" content="50 Stakeholder Conversations: What I Learned About Requirements Gathering">
+<meta property="og:description" content="After 50+ enterprise discovery sessions, here are the patterns I wish someone had told me on day one. Real stories, honest lessons.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://YOUR-LIVE-URL.com/blog">
+<meta property="og:image" content="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1200&h=630&fit=crop&crop=center">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="50 Stakeholder Conversations: What I Learned">
+<meta name="twitter:description" content="Real stories from enterprise discovery sessions. The patterns nobody tells you about.">
+<meta name="twitter:image" content="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1200&h=630&fit=crop&crop=center">
+<meta name="description" content="After 50 enterprise stakeholder conversations, here are the lessons that changed how I approach requirements gathering.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --sand:   #F5EFE6;
+  --sand2:  #EDE4D7;
+  --sand3:  #E0D5C5;
+  --warm:   #C8B8A0;
+  --bark:   #7C6A55;
+  --ink:    #1C1814;
+  --ink2:   #2D2720;
+  --soft:   #5C5044;
+  --muted:  #9C8E80;
+  --pop:    #FF5C3A;
+  --pop2:   #FFB347;
+  --bloom:  #C084FC;
+  --card:   rgba(255,255,255,0.65);
+  --border: rgba(124,106,85,0.15);
+  --borderh:rgba(255,92,58,0.3);
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+
+body {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  background: var(--sand);
+  color: var(--ink);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* Grain texture */
+body::before {
+  content:'';
+  position:fixed;
+  inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events:none;
+  z-index:1000;
+  opacity:0.5;
+}
+
+/* Ambient blobs */
+.mesh { position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+.mc {
+  position:absolute; border-radius:50%;
+  mix-blend-mode:multiply; opacity:0.12;
+  animation:drift linear infinite;
+}
+.mc1 { width:600px; height:600px; background:radial-gradient(circle,#FBBF24,transparent 70%); top:-200px; right:-150px; animation-duration:45s; }
+.mc2 { width:450px; height:450px; background:radial-gradient(circle,#C084FC,transparent 70%); bottom:-150px; left:-100px; animation-duration:38s; animation-direction:reverse; }
+.mc3 { width:350px; height:350px; background:radial-gradient(circle,#FF5C3A,transparent 70%); top:50%; left:60%; animation-duration:55s; opacity:0.07; }
+
+@keyframes drift {
+  0%,100% { transform:translate(0,0) rotate(0deg) scale(1); }
+  33%      { transform:translate(50px,-60px) rotate(120deg) scale(1.08); }
+  66%      { transform:translate(-40px,50px) rotate(240deg) scale(0.92); }
+}
+
+/* NAV */
+.nav {
+  position:sticky; top:0; z-index:100;
+  padding:20px 48px;
+  display:flex; justify-content:space-between; align-items:center;
+  background:rgba(245,239,230,0.85);
+  backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--border);
+}
+.nav-logo {
+  font-family:'DM Mono',monospace;
+  font-size:13px; letter-spacing:2px; text-transform:uppercase;
+  color:var(--bark); text-decoration:none;
+}
+.nav-back {
+  font-family:'DM Mono',monospace;
+  font-size:11px; letter-spacing:2px; text-transform:uppercase;
+  color:var(--muted); text-decoration:none;
+  transition:color 0.2s;
+  display:flex; align-items:center; gap:8px;
+}
+.nav-back:hover { color:var(--pop); }
+.nav-back::before { content:'←'; font-size:14px; }
+
+/* HERO */
+.hero {
+  position:relative; z-index:1;
+  max-width:800px; margin:0 auto;
+  padding:80px 48px 0;
+  animation:enterUp 1s cubic-bezier(0.16,1,0.3,1) both;
+}
+
+@keyframes enterUp {
+  from { opacity:0; transform:translateY(40px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+.hero-eyebrow {
+  font-family:'DM Mono',monospace;
+  font-size:11px; letter-spacing:3px; text-transform:uppercase;
+  color:var(--muted); margin-bottom:28px;
+  display:flex; align-items:center; gap:12px;
+}
+.hero-eyebrow::before, .hero-eyebrow::after {
+  content:''; flex:1; height:1px; background:var(--border);
+}
+
+.hero-title {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(40px,7vw,84px);
+  font-weight:300; line-height:1.05;
+  letter-spacing:-0.02em;
+  margin-bottom:32px;
+  color:var(--ink);
+}
+.hero-title em { font-style:italic; color:var(--pop); }
+.hero-title span { display:block; }
+
+.hero-sub {
+  font-size:20px; font-weight:300;
+  color:var(--soft); line-height:1.8;
+  max-width:620px; margin-bottom:48px;
+}
+
+.hero-meta {
+  display:flex; align-items:center; gap:28px;
+  padding:24px 0; border-top:1px solid var(--border);
+  margin-bottom:0;
+}
+.meta-item {
+  font-family:'DM Mono',monospace;
+  font-size:11px; letter-spacing:1.5px;
+  text-transform:uppercase; color:var(--muted);
+}
+.meta-dot {
+  width:4px; height:4px; border-radius:50%;
+  background:var(--warm);
+}
+
+/* ARTICLE BODY */
+.article {
+  position:relative; z-index:1;
+  max-width:800px; margin:0 auto;
+  padding:64px 48px 120px;
+}
+
+/* Cover image strip */
+.cover-strip {
+  width:100%;
+  height:6px;
+  background:linear-gradient(90deg, var(--pop), var(--pop2), var(--bloom));
+  background-size:300% 100%;
+  animation:flowGrad 5s linear infinite;
+  border-radius:100px;
+  margin-bottom:64px;
+}
+@keyframes flowGrad {
+  0%   { background-position:0% 50%; }
+  100% { background-position:300% 50%; }
+}
+
+/* Opening paragraph */
+.opening {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(22px,3vw,30px);
+  font-weight:300; line-height:1.65;
+  color:var(--ink2); margin-bottom:48px;
+  font-style:italic;
+}
+
+p {
+  font-size:18px; font-weight:300;
+  color:var(--soft); line-height:1.9;
+  margin-bottom:28px;
+}
+
+p strong { color:var(--ink); font-weight:600; }
+p em { color:var(--pop); font-style:italic; }
+
+/* Section divider */
+.divider {
+  display:flex; align-items:center; gap:16px;
+  margin:64px 0;
+}
+.divider::before, .divider::after {
+  content:''; flex:1; height:1px; background:var(--border);
+}
+.divider-mark {
+  font-family:'DM Mono',monospace;
+  font-size:11px; letter-spacing:3px;
+  text-transform:uppercase; color:var(--warm);
+}
+
+/* Section headings */
+.section-num {
+  font-family:'Cormorant Garamond',serif;
+  font-size:72px; font-weight:300;
+  color:var(--sand3); line-height:1;
+  margin-bottom:-16px;
+  letter-spacing:-0.03em;
+}
+h2 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(28px,4vw,44px);
+  font-weight:400; line-height:1.2;
+  color:var(--ink); margin-bottom:28px;
+  letter-spacing:-0.01em;
+}
+h3 {
+  font-family:'Bricolage Grotesque',sans-serif;
+  font-size:22px; font-weight:700;
+  color:var(--ink); margin:40px 0 16px;
+  letter-spacing:-0.01em;
+}
+
+/* Story cards */
+.story-card {
+  background:var(--card);
+  backdrop-filter:blur(24px);
+  border:1px solid var(--border);
+  border-radius:28px;
+  padding:36px 40px;
+  margin:40px 0;
+  position:relative;
+  overflow:hidden;
+  box-shadow:0 20px 48px rgba(28,24,20,0.05), inset 0 1px 0 rgba(255,255,255,0.8);
+}
+.story-card::before {
+  content:'';
+  position:absolute; top:0; left:0; right:0;
+  height:4px;
+  background:linear-gradient(90deg,var(--pop),var(--pop2));
+  background-size:200% 100%;
+  animation:flowGrad 4s linear infinite;
+}
+.story-label {
+  font-family:'DM Mono',monospace;
+  font-size:10px; letter-spacing:2.5px;
+  text-transform:uppercase; color:var(--muted);
+  margin-bottom:24px;
+  display:flex; align-items:center; gap:8px;
+}
+.story-label::before {
+  content:'';
+  width:20px; height:1px; background:var(--warm);
+}
+.story-dialogue {
+  font-family:'Cormorant Garamond',serif;
+  font-size:19px; font-weight:300;
+  color:var(--ink2); line-height:1.8;
+  margin-bottom:28px;
+}
+.story-dialogue .speaker {
+  font-weight:600; font-style:normal;
+  color:var(--ink);
+}
+.story-dialogue .line {
+  font-style:italic;
+}
+.story-lesson {
+  background:linear-gradient(135deg,rgba(255,92,58,0.08),rgba(255,179,71,0.05));
+  border-radius:16px;
+  padding:20px 24px;
+  border-left:3px solid var(--pop);
+  font-size:16px; font-weight:400;
+  color:var(--soft); line-height:1.8;
+}
+.story-lesson strong { color:var(--ink); }
+
+/* Insight box */
+.insight {
+  background:rgba(28,24,20,0.04);
+  border-radius:24px;
+  padding:32px 36px;
+  margin:40px 0;
+  border-left:4px solid var(--pop2);
+  position:relative;
+}
+.insight-mark {
+  font-family:'Cormorant Garamond',serif;
+  font-size:80px; font-weight:300;
+  color:rgba(28,24,20,0.06);
+  position:absolute; top:12px; right:24px;
+  line-height:1;
+}
+.insight-label {
+  font-family:'DM Mono',monospace;
+  font-size:10px; letter-spacing:2.5px;
+  text-transform:uppercase; color:var(--pop2);
+  margin-bottom:16px;
+}
+.insight p {
+  font-size:17px; margin-bottom:0;
+  position:relative; z-index:1;
+}
+
+/* Dialogue pull */
+.dialogue {
+  background:var(--sand2);
+  border-radius:20px;
+  padding:32px 36px;
+  margin:40px 0;
+}
+.dialogue-line {
+  display:flex; gap:16px;
+  margin-bottom:20px;
+  align-items:flex-start;
+}
+.dialogue-line:last-child { margin-bottom:0; }
+.dialogue-speaker {
+  font-family:'DM Mono',monospace;
+  font-size:11px; letter-spacing:1px;
+  text-transform:uppercase; color:var(--bark);
+  white-space:nowrap; margin-top:4px;
+  min-width:80px;
+}
+.dialogue-text {
+  font-family:'Cormorant Garamond',serif;
+  font-size:19px; font-weight:300;
+  color:var(--ink2); line-height:1.7;
+  font-style:italic;
+}
+
+/* Code block */
+.code-block {
+  background:var(--ink);
+  border-radius:16px;
+  padding:24px 28px;
+  margin:32px 0;
+  font-family:'DM Mono',monospace;
+  font-size:14px;
+  color:var(--pop2);
+  line-height:1.8;
+}
+.code-block .comment { color:rgba(255,255,255,0.3); }
+
+/* Observation list */
+.obs-list {
+  margin:28px 0;
+  padding-left:0;
+  list-style:none;
+  display:flex; flex-direction:column; gap:16px;
+}
+.obs-list li {
+  display:flex; gap:16px; align-items:flex-start;
+  font-size:18px; font-weight:300;
+  color:var(--soft); line-height:1.8;
+}
+.obs-list li::before {
+  content:'';
+  width:6px; height:6px; border-radius:50%;
+  background:var(--pop); flex-shrink:0;
+  margin-top:12px;
+}
+
+/* "Still learning" section */
+.learning-grid {
+  display:grid; grid-template-columns:1fr 1fr 1fr;
+  gap:20px; margin:40px 0;
+}
+.learning-card {
+  background:var(--card);
+  backdrop-filter:blur(16px);
+  border:1px solid var(--border);
+  border-radius:24px;
+  padding:28px 24px;
+  transition:all 0.4s cubic-bezier(0.34,1.56,0.64,1);
+}
+.learning-card:hover {
+  transform:translateY(-6px);
+  border-color:var(--borderh);
+  box-shadow:0 20px 40px rgba(28,24,20,0.08);
+}
+.learning-num {
+  font-family:'Cormorant Garamond',serif;
+  font-size:48px; font-weight:300;
+  color:var(--sand3); line-height:1;
+  margin-bottom:12px;
+}
+.learning-title {
+  font-family:'Bricolage Grotesque',sans-serif;
+  font-size:16px; font-weight:700;
+  color:var(--ink); margin-bottom:10px;
+  letter-spacing:-0.01em;
+}
+.learning-text {
+  font-size:14px; font-weight:300;
+  color:var(--soft); line-height:1.7;
+}
+
+/* Closing card */
+.closing-card {
+  background:var(--ink);
+  border-radius:32px;
+  padding:56px;
+  margin-top:80px;
+  position:relative; overflow:hidden;
+}
+.closing-card::before {
+  content:'';
+  position:absolute; inset:0;
+  background:
+    radial-gradient(circle at 10% 50%,rgba(255,179,71,0.12),transparent 50%),
+    radial-gradient(circle at 90% 50%,rgba(192,132,252,0.1),transparent 50%);
+}
+.closing-card h3 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:36px; font-weight:300;
+  color:white; margin-bottom:20px;
+  line-height:1.3; position:relative;
+}
+.closing-card h3 em { color:var(--pop2); font-style:italic; }
+.closing-card p {
+  font-size:17px; color:rgba(255,255,255,0.6);
+  font-weight:300; line-height:1.85; margin-bottom:16px;
+  position:relative;
+}
+.closing-card p:last-child { margin-bottom:0; }
+.closing-email {
+  font-family:'DM Mono',monospace;
+  font-size:14px; color:var(--pop2);
+  letter-spacing:1px; margin-top:24px;
+  position:relative; display:block;
+}
+
+@media(max-width:768px) {
+  .hero, .article { padding-left:24px; padding-right:24px; }
+  .nav { padding:16px 24px; }
+  .learning-grid { grid-template-columns:1fr; }
+  .story-card, .closing-card { padding:32px 24px; }
+  .dialogue { padding:24px; }
+}
+</style>
+</head>
+<body>
+
+<div class="mesh">
+  <div class="mc mc1"></div>
+  <div class="mc mc2"></div>
+  <div class="mc mc3"></div>
+</div>
+
+<nav class="nav">
+  <a href="/" class="nav-logo">Sania Srivastava</a>
+  <a href="/" class="nav-back">Back to portfolio</a>
+</nav>
+
+<header class="hero">
+  <div class="hero-eyebrow">Personal Musings</div>
+
+  <h1 class="hero-title">
+    <span>50 Stakeholder</span>
+    <span><em>Conversations:</em></span>
+    <span>What I Learned</span>
+  </h1>
+
+  <p class="hero-sub">
+    After 50+ discovery sessions across FMCG, retail, food and beverage, mobility and more, here are the patterns I wish someone had told me on day one.
+  </p>
+
+  <div class="hero-meta">
+    <span class="meta-item">8 min read</span>
+    <span class="meta-dot"></span>
+    <span class="meta-item">Requirements gathering</span>
+    <span class="meta-dot"></span>
+    <span class="meta-item">Real stories</span>
+  </div>
+</header>
+
+<article class="article">
+
+  <div class="cover-strip"></div>
+
+  <p class="opening">
+    I thought requirements gathering was simple. Ask the stakeholder what they want, write it down, hand it to the product team. I was completely wrong.
+  </p>
+
+  <p>
+    After 50+ enterprise engagements, from 30-person startups to multinational corporations with 10,000 plus employees, I've learned that the best requirements are almost never the ones the stakeholder <em>says</em> they want. They're the ones you uncover by asking why five times in a row.
+  </p>
+
+  <p>
+    Here's what nobody tells you about working with senior stakeholders. These aren't tips from a textbook. They're scars.
+  </p>
+
+  <div class="divider"><span class="divider-mark">✦</span></div>
+
+  <!-- 1 -->
+  <div class="section-num">01</div>
+  <h2>"We need a dashboard" almost never means they need a dashboard</h2>
+
+  <div class="story-card">
+    <div class="story-label">A pattern I've seen more than once</div>
+    <div class="story-dialogue">
+      <p>Someone asks for a dashboard. A real-time view of everything. Something to go on the big screen.</p>
+      <p style="margin-top:16px">You start asking what it should show. They say everything. Fleet utilisation, delivery times, exceptions, wherever the drivers are. You write it all down.</p>
+      <p style="margin-top:16px">Then you ask a different question: what would you actually do when something goes wrong?</p>
+      <p style="margin-top:16px">Turns out they just need to know, quickly, when three specific things happen. Not a screen full of data. Three alerts.</p>
+    </div>
+    <div class="story-lesson">
+      <strong>What they actually needed:</strong> a simple notification when specific thresholds were hit. The dashboard request was a proxy for "I feel out of control." Once we understood that, the solution became much simpler than anyone expected.
+    </div>
+  </div>
+
+  <p>
+    <strong>The lesson:</strong> when someone asks for a specific feature, they're describing a symptom. Your job is to diagnose the root problem. A dashboard is almost always a band-aid for broken process visibility or accumulated technical debt that nobody has ever had the time to question.
+  </p>
+
+  <div class="divider"><span class="divider-mark">✦</span></div>
+
+  <!-- 2 -->
+  <div class="section-num">02</div>
+  <h2>The loudest voice in the room is rarely the user</h2>
+
+  <p>
+    A Head of Commercial demanded we build a complex quoting tool with 15 configurable parameters. We spec'd it, wireframed it, and were about to hand it to the product team.
+  </p>
+
+  <p>
+    Then I asked to shadow one of their sales reps on a real call.
+  </p>
+
+  <p>
+    <strong>What the rep actually did:</strong> pulled up a simple spreadsheet, changed two numbers, took a screenshot, sent it. Done in 90 seconds. The 15 parameters the Head of Commercial wanted? The reps ignored 13 of them because customers didn't care.
+  </p>
+
+  <div class="insight">
+    <div class="insight-mark">✦</div>
+    <div class="insight-label">The principle</div>
+    <p>The person paying for the software is not always the person using it. If you can, watch the actual workflow. If you can't, interview 2-3 end users before you write a single requirement. Titles lie. Behaviour doesn't.</p>
+  </div>
+
+  <div class="divider"><span class="divider-mark">✦</span></div>
+
+  <!-- 3 -->
+  <div class="section-num">03</div>
+  <h2>"Make it like Uber" is not a requirement. It's an escape hatch.</h2>
+
+  <p>
+    I've heard this at least 12 times: <em>"Can we make it like Uber?"</em> or <em>"Think Airbnb but for..."</em>
+  </p>
+
+  <p>
+    What they're really saying: I don't know what I want, but I know that company is successful, so copy them.
+  </p>
+
+  <p>This is where you earn your pay. Don't write "build Uber-like interface" in your requirements doc. Instead, dig:</p>
+
+  <div class="dialogue">
+    <div class="dialogue-line">
+      <span class="dialogue-speaker">Me</span>
+      <span class="dialogue-text">"What specifically about Uber's experience do you like?"</span>
+    </div>
+    <div class="dialogue-line">
+      <span class="dialogue-speaker">Them</span>
+      <span class="dialogue-text">"It's just... easy."</span>
+    </div>
+    <div class="dialogue-line">
+      <span class="dialogue-speaker">Me</span>
+      <span class="dialogue-text">"What makes it easy?"</span>
+    </div>
+    <div class="dialogue-line">
+      <span class="dialogue-speaker">Them</span>
+      <span class="dialogue-text">"You tap a button and the car shows up."</span>
+    </div>
+    <div class="dialogue-line">
+      <span class="dialogue-speaker">Me</span>
+      <span class="dialogue-text">"So you want one-click ordering?"</span>
+    </div>
+    <div class="dialogue-line">
+      <span class="dialogue-speaker">Them</span>
+      <span class="dialogue-text">"No, I want to see where the driver is in real-time."</span>
+    </div>
+  </div>
+
+  <p>
+    Now we have a requirement: <strong>real-time visibility into order status</strong>. That's specific. That's buildable. "Make it like Uber" is not.
+  </p>
+
+  <div class="divider"><span class="divider-mark">✦</span></div>
+
+  <!-- 4 -->
+  <div class="section-num">04</div>
+  <h2>Silence is a feature request</h2>
+
+  <div class="story-card">
+    <div class="story-label">Lesson from a logistics director</div>
+    <div class="story-dialogue">
+      <p>I was demoing a prototype of our route optimisation tool. I walked through every feature: efficiency scores, carbon tracking, cost breakdowns. The Director of Logistics nodded politely but said very little.</p>
+      <p style="margin-top:16px">At the end, I asked: <span class="speaker">"What would make you actually use this every day?"</span></p>
+      <p style="margin-top:16px">Long pause. Then: <span class="line">"If it just told me which driver is about to miss their delivery window. I don't need the rest. I need to know who to call in the next 10 minutes."</span></p>
+    </div>
+    <div class="story-lesson">
+      The silence was the signal. Everything I'd shown was nice to have. The one thing I hadn't shown was the killer feature. We now lead every demo with exception alerts.
+    </div>
+  </div>
+
+  <p>
+    <strong>The lesson:</strong> if a stakeholder is polite but disengaged, you're solving the wrong problem. Push harder. Ask: <em>"If you could only have one thing, what would it be?"</em> The answer to that question is your MVP.
+  </p>
+
+  <div class="divider"><span class="divider-mark">✦</span></div>
+
+  <!-- 5 -->
+  <div class="section-num">05</div>
+  <h2>"We'll figure it out later" means it will never happen</h2>
+
+  <p>
+    Stakeholders love to defer hard decisions. <em>"Let's not worry about the integrations now."</em> <em>"We can handle permissions later."</em> <em>"Edge cases aren't important for v1."</em>
+  </p>
+
+  <p>I used to accept this. I don't anymore.</p>
+
+  <p>
+    Here's what happens: you build v1. It works beautifully for the happy path. Then you try to roll it out, and it breaks immediately because it doesn't integrate with their ERP, or it can't handle their actual org structure, or the edge case you ignored is actually 40% of their workflow.
+  </p>
+
+  <div class="insight">
+    <div class="insight-mark">✦</div>
+    <div class="insight-label">My rule now</div>
+    <p>If a stakeholder says "we'll figure it out later," I ask: <strong>"What happens if we don't figure it out? Does the whole thing break, or is it just inconvenient?"</strong> If the answer is "it breaks," that's a requirement, not a nice-to-have. Get it defined upfront or explicitly scope it out.</p>
+  </div>
+
+  <div class="divider"><span class="divider-mark">✦</span></div>
+
+  <!-- 6 -->
+  <div class="section-num">06</div>
+  <h2>Requirements change the moment you start building</h2>
+
+  <p>This one hurt to learn.</p>
+
+  <p>
+    I spent weeks on a requirements doc for a client onboarding flow. Every field, every validation rule, every edge case. Got sign-off from four stakeholders. Handed it to the product team.
+  </p>
+
+  <p>
+    Two weeks into development, the stakeholder emails: <em>"Hey, can we add multi-currency support? Just realised we need it."</em>
+  </p>
+
+  <p>
+    I wanted to scream. But here's the thing: <strong>this is normal.</strong> Requirements aren't static because business context isn't static. A competitor launches a feature. A regulation changes. A new exec joins with opinions.
+  </p>
+
+  <p><strong>The fix:</strong> I stopped trying to write perfect requirements docs. Instead, I write versioned requirements with explicit assumptions:</p>
+
+  <div class="code-block">
+    <span class="comment">// v1.0 scope decision</span><br>
+    Single currency support only.<br>
+    Assumption: all active users are on the same pricing tier.<br><br>
+    <span class="comment">// if this assumption breaks...</span><br>
+    Multi-currency and tiered pricing become required features for v1.1.
+  </div>
+
+  <p>
+    Now when things change, we have a record of why the original decision was made, and we can make an informed call about whether to pivot or defer.
+  </p>
+
+  <div class="divider"><span class="divider-mark">✦</span></div>
+
+  <!-- 7 -->
+  <div class="section-num">07</div>
+  <h2>People have normalised the friction in their own work</h2>
+
+  <p>
+    One thing that comes up again and again in discovery work is inherited process. Not something anyone designed. Not something anyone would defend if you asked them about it. Just something that exists, has always existed, and nobody has had the time or permission to question.
+  </p>
+
+  <p>
+    The classic version is the spreadsheet that outlived its creator. Someone built it, it made sense to them at the time, and then they left. Now the entire team uses it daily because it's what exists. To update one record you open five sheets and change a sixth. Formulas break silently when someone adds a row in the wrong place. There's a tab labelled "DO NOT DELETE" that has been there so long nobody knows what it does.
+  </p>
+
+  <p>
+    Nobody raises this in a requirements session. Not because they're withholding information, but because they genuinely no longer see it. It has become the background. It is just how things work.
+  </p>
+
+  <p>
+    <strong>The most important problems are often the ones that never get named.</strong> The job is to notice them.
+  </p>
+
+  <div class="insight">
+    <div class="insight-mark">✦</div>
+    <div class="insight-label">What I've learned</div>
+    <p>The best questions aren't "what do you need?" They're "walk me through what you did last Tuesday." The detail is in the doing, not the describing.</p>
+  </div>
+
+  <div class="divider"><span class="divider-mark">✦</span></div>
+
+  <!-- What excites me -->
+  <h2>What I'm excited to learn next</h2>
+
+  <p>
+    Every engagement teaches me something I didn't know to look for before. That's what I enjoy most about this work. The more you do it, the better your questions become, and the better your questions become, the faster you get to what actually matters.
+  </p>
+
+  <div class="learning-grid">
+    <div class="learning-card">
+      <div class="learning-num">01</div>
+      <div class="learning-title">Working at scale</div>
+      <div class="learning-text">I want to see how discovery and requirements work when the user base isn't a single team but millions of people with different needs and contexts.</div>
+    </div>
+    <div class="learning-card">
+      <div class="learning-num">02</div>
+      <div class="learning-title">Data-led decisions</div>
+      <div class="learning-text">I've worked a lot from qualitative insight. I'm excited to build the quantitative muscle too, using product data to validate what conversations surface.</div>
+    </div>
+    <div class="learning-card">
+      <div class="learning-num">03</div>
+      <div class="learning-title">Shipping and iterating</div>
+      <div class="learning-text">Discovery is where I'm comfortable. I want to stretch into the full cycle: speccing, prioritising, shipping, measuring. That's where I'm headed.</div>
+    </div>
+  </div>
+
+  <div class="divider"><span class="divider-mark">✦</span></div>
+
+  <!-- Closing -->
+  <h2>Why I wrote this</h2>
+
+  <p>
+    Not to prove anything. Just to think out loud about patterns I've noticed, and to share them in case they're useful to someone else starting out in this kind of work.
+  </p>
+
+  <p>
+    Discovery, requirements gathering, understanding what people actually need versus what they ask for. This is something I find genuinely interesting. The more I do it, the more I want to stretch into the parts I haven't done yet.
+  </p>
+
+  <p>
+    I'm at the beginning of that stretch. That feels like exactly the right place to be.
+  </p>
+
+</article>
+
+</body>
+</html>
